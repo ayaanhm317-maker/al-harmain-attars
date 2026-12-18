@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11110f">
+  <meta name="description" content="Discover premium attars at Al Harmain Attar's in Dharwad. Explore our fragrance collection and order on WhatsApp.">
+  <title>Al Harmain Attar's | Premium Attar Collection</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f7f3e9;
+      --muted: #c4bdad;
+      --gold: #d7b56d;
+      --gold-light: #f0d99e;
+      --surface: #1b1b17;
+      --surface-raised: #22221d;
+      --line: rgba(215, 181, 109, .26);
+      --page-width: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      background: #11110f;
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--gold-light);
+      outline-offset: 4px;
+    }
+    .wrap { width: min(var(--page-width), calc(100% - 40px)); margin-inline: auto; }
+
+    .site-header {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      border-bottom: 1px solid var(--line);
+      background: rgba(12, 12, 11, .94);
+      backdrop-filter: blur(12px);
+    }
+    .header-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { text-decoration: none; line-height: 1.2; }
+    .brand strong {
+      display: block;
+      color: var(--gold-light);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      letter-spacing: .16em;
+    }
+    .brand span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: .62rem;
+      letter-spacing: .19em;
+    }
+    nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 26px; }
+    nav a {
+      color: var(--muted);
+      font-size: .9rem;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    nav a:hover { color: var(--gold-light); }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 470px;
+      display: grid;
+      align-items: center;
+      background:
+        radial-gradient(ellipse at 82% 45%, rgba(181, 129, 42, .24), transparent 35%),
+        linear-gradient(115deg, #292116 0%, #171511 48%, #10100e 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      right: max(4%, calc((100vw - var(--page-width)) / 2));
+      top: 50%;
+      border: 1px solid rgba(215, 181, 109, .2);
+      border-radius: 50%;
+      box-shadow: 0 0 0 28px rgba(215, 181, 109, .035), 0 0 0 58px rgba(215, 181, 109, .025);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 650px; padding-block: 74px; }
+    .eyebrow {
+      margin: 0 0 16px;
+      color: var(--gold);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 {
+      max-width: 620px;
+      margin-bottom: 16px;
+      color: var(--gold-light);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.5rem, 6vw, 4.7rem);
+      font-weight: 500;
+      line-height: 1.08;
+    }
+    .hero-copy { max-width: 490px; margin-bottom: 28px; color: #ded8cb; font-size: 1.08rem; }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border: 1px solid var(--gold);
+      border-radius: 4px;
+      background: var(--gold);
+      color: #17140e;
+      font: inherit;
+      font-size: .92rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+    }
+    .button:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .button-outline { background: transparent; color: var(--gold-light); }
+    .button-outline:hover { background: var(--gold); color: #17140e; }
+
+    .section { padding-block: 76px; }
+    .section-heading { margin: 0 0 10px; text-align: center; }
+    .section-heading h2 {
+      margin-bottom: 8px;
+      color: var(--gold-light);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 500;
+    }
+    .section-heading p { margin-bottom: 34px; color: var(--muted); }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .card:hover { border-color: rgba(215, 181, 109, .65); transform: translateY(-4px); }
+    .card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #29251d; }
+    .card-body { padding: 20px; }
+    .card h3 {
+      margin-bottom: 6px;
+      color: var(--gold-light);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+    }
+    .card-note { min-height: 26px; margin-bottom: 16px; color: var(--muted); font-size: .9rem; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .price { color: var(--ink); font-size: 1.35rem; font-weight: 700; }
+    .card .button { min-height: 42px; padding: 9px 13px; font-size: .82rem; }
+
+    .about {
+      border-block: 1px solid var(--line);
+      background: linear-gradient(110deg, #1d1b16, #141411);
+    }
+    .about-inner { max-width: 720px; margin-inline: auto; text-align: center; }
+    .about-inner > p:last-child { margin-bottom: 0; color: var(--muted); }
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+      gap: 22px;
+    }
+    .info-panel {
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    .info-panel h3 { margin-bottom: 12px; color: var(--gold-light); font-size: 1.2rem; }
+    .info-panel p { margin-bottom: 8px; color: var(--muted); }
+    .info-panel .button { margin-top: 16px; }
+    .site-footer { padding: 28px 20px; border-top: 1px solid var(--line); text-align: center; }
+    .site-footer strong { color: var(--gold-light); letter-spacing: .12em; }
+    .site-footer p { margin: 6px 0 0; color: var(--muted); font-size: .85rem; }
+
+    @media (max-width: 760px) {
+      .header-inner { min-height: auto; align-items: flex-start; flex-direction: column; gap: 12px; padding-block: 16px; }
+      nav { justify-content: flex-start; gap: 6px 20px; }
+      .hero { min-height: 410px; }
+      .hero::after { width: 230px; height: 230px; right: -85px; opacity: .7; }
+      .hero-content { padding-block: 62px; }
+      .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .card-body { padding: 16px; }
+      .card-footer { align-items: flex-start; flex-direction: column; }
+      .card .button { width: 100%; }
+      .visit-grid { gap: 16px; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 32px, var(--page-width)); }
+      .header-inner { align-items: center; }
+      nav { width: 100%; justify-content: space-between; gap: 8px; }
+      nav a { font-size: .82rem; }
+      .hero { min-height: 390px; }
+      .hero-content { padding-block: 54px; }
+      .hero-copy { font-size: 1rem; }
+      .section { padding-block: 54px; }
+      .products, .visit-grid { grid-template-columns: 1fr; }
+      .card img { aspect-ratio: 16 / 10; }
+      .card-footer { align-items: center; flex-direction: row; }
+      .card .button { width: auto; }
+      .info-panel { padding: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" aria-label="Al Harmain Attar's home">
+        <strong>AL HARMAIN</strong>
+        <span>PREMIUM ATTAR COLLECTION</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#products">Attars</a>
+        <a href="#about">About</a>
+        <a href="#contact">Visit &amp; Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap">
+        <div class="hero-content">
+          <p class="eyebrow">A fragrance for every moment</p>
+          <h1>Discover the art of fragrance.</h1>
+          <p class="hero-copy">Experience the beauty of premium attars, thoughtfully selected for their rich character and lasting impression.</p>
+          <a class="button" href="#products">Explore the collection</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="products" aria-labelledby="products-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Find your signature scent</p>
+          <h2 id="products-title">Our Attar Collection</h2>
+          <p>Explore customer favourites from Al Harmain.</p>
+        </div>
+        <div class="products">
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=700&amp;auto=format&amp;fit=crop" alt="Elegant perfume bottle representing Royal Oud" loading="lazy">
+            <div class="card-body">
+              <h3>Royal Oud</h3>
+              <p class="card-note">A deep, distinctive fragrance.</p>
+              <div class="card-footer">
+                <span class="price">₹499</span>
+                <button class="button" type="button" onclick="order('Royal Oud', 499)">Order on WhatsApp</button>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=700&amp;auto=format&amp;fit=crop" alt="Premium fragrance bottle" loading="lazy">
+            <div class="card-body">
+              <h3>Premium Attar</h3>
+              <p class="card-note">An inviting scent for everyday wear.</p>
+              <div class="card-footer">
+                <span class="price">₹199</span>
+                <button class="button" type="button" onclick="order('Premium Attar', 199)">Order on WhatsApp</button>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1590736969955-71cc94901144?w=700&amp;auto=format&amp;fit=crop" alt="Luxury fragrance bottle" loading="lazy">
+            <div class="card-body">
+              <h3>Luxury Attar</h3>
+              <p class="card-note">A refined fragrance with a lasting feel.</p>
+              <div class="card-footer">
+                <span class="price">₹699</span>
+                <button class="button" type="button" onclick="order('Luxury Attar', 699)">Order on WhatsApp</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="wrap about-inner">
+        <p class="eyebrow">Our story</p>
+        <div class="section-heading">
+          <h2>About Al Harmain</h2>
+        </div>
+        <p>Welcome to AL HARMAIN ATTAR'S. Discover beautiful fragrances and premium quality attars, with a warm welcome at our shop in Dharwad.</p>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">We'd love to help</p>
+          <h2>Visit Our Shop</h2>
+          <p>Find us in Dharwad or message us directly.</p>
+        </div>
+        <div class="visit-grid">
+          <div class="info-panel">
+            <h3>Come by</h3>
+            <p>Beside Chadda Cycle Showroom</p>
+            <p>Bhusappa Chowk, Dharwad</p>
+            <a class="button button-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Bhusappa+Chowk+Dharwad" target="_blank" rel="noopener noreferrer">Get directions</a>
+          </div>
+          <div class="info-panel">
+            <h3>Questions or payment details?</h3>
+            <p>WhatsApp us at <a href="https://wa.me/917795502398" target="_blank" rel="noopener noreferrer">7795502398</a>.</p>
+            <p>Contact us for more information about orders and payment.</p>
+            <a class="button" href="https://wa.me/917795502398?text=Please%20share%20payment%20details" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <strong>AL HARMAIN ATTAR'S</strong>
+    <p>Premium Attars · Dharwad</p>
+    <p>© 2026 All Rights Reserved</p>
+  </footer>
+
+  <script>
+    const WHATSAPP = "917795502398";
+
+    function order(name, price) {
+      const message = `Assalamu Alaikum! I want to order ${name}. Price: ₹${price}. Please share details.`;
+      const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+  </script>
+</body>
+</html>
